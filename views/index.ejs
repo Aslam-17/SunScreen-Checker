@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=
+    
+    , initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/styles/main.css">
+</head>
+
+
+</head>
+
+<body>
+    <div class="bg-image <%= locals.sunscreen %>"></div>
+
+    <div class="center-part">
+
+        <div class="title">
+            <h1>Is It Sunscreen Time? ☀️</h1>
+        </div>
+
+        <div class="data">
+            <form action="/check" method="post">
+                <label>Latitude</label>
+                <input type="text" name="lat">
+
+                <label>Longitude</label>
+                <input type="text" name="lng">
+
+                <button type="submit">Check</button>
+            </form>
+        </div>
+
+        <div class="reply">
+            <p>
+                <% if (locals.sunscreen==="sunny" ) { %>
+                    <%= "☀️ It's blazing out there! Sunscreen is a MUST! 🔥🧴" %>
+                        <% } else if (locals.sunscreen==="snowy" ) { %>
+                            <%= "❄️ It's chilly and cozy! No sunscreen needed today! ☃️" %>
+                                <% } else { %>
+                                    <%= "👋 Hey there! Ready to check if you need sunscreen today? 🧴" %>
+                                        <% } %>
+            </p>
+        </div>
+    </div>
+</body>
+
+</html>
